@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day 2 — How the Web Works | Kamiyab Kisaan Course</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">KK</span> Kamiyab Kisaan — Project Course</div>
+    <a href="index.html">← All Days</a>
+  </div>
+</div>
+
+<header class="day-head">
+  <div class="wrap">
+    <span class="badge">Day 2</span>
+    <h1>How the Web Works — Client, Server, API, JSON</h1>
+    <p class="sub">The basic "rules of the web" so the backend days feel easy.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="learn">
+    <h3>🎯 What you'll learn today</h3>
+    <ul>
+      <li>Client vs Server (who asks, who answers).</li>
+      <li>What an <strong>API</strong> and an <strong>endpoint</strong> are.</li>
+      <li><strong>HTTP methods</strong> (GET, POST, PUT, PATCH, DELETE) and <strong>status codes</strong>.</li>
+      <li><strong>JSON</strong> — the language data travels in.</li>
+    </ul>
+  </div>
+
+  <h2>1. Client and Server</h2>
+  <ul>
+    <li><strong>Client</strong> = asks. In our project: the mobile app and the admin website.</li>
+    <li><strong>Server</strong> = answers. In our project: the backend at <code>...vercel.app/api</code>.</li>
+  </ul>
+  <p>Every time you tap "View Products", the app sends a small letter (a <strong>request</strong>), and the
+     server sends a reply (a <strong>response</strong>).</p>
+
+  <h2>2. API and Endpoints</h2>
+  <p>An <strong>API</strong> is a menu of things the server can do. Each menu item is an <strong>endpoint</strong>
+     — a web address + a method.</p>
+  <table>
+    <tr><th>Endpoint</th><th>Meaning</th></tr>
+    <tr><td><code>GET /api/products</code></td><td>Get the list of products</td></tr>
+    <tr><td><code>POST /api/orders</code></td><td>Place a new order</td></tr>
+    <tr><td><code>GET /api/returns/my</code></td><td>Get my return requests</td></tr>
+    <tr><td><code>POST /api/schemes/:id/notify</code></td><td>Send a scheme notification</td></tr>
+  </table>
+  <div class="box note"><span class="tag">Note</span> The <code>:id</code> is a <strong>placeholder</strong> — you put a real id there, e.g. <code>/api/schemes/123/notify</code>.</div>
+
+  <h2>3. HTTP Methods (the verbs)</h2>
+  <table>
+    <tr><th>Method</th><th>Means</th><th>Example</th></tr>
+    <tr><td><strong>GET</strong></td><td>Read / fetch</td><td>Get products</td></tr>
+    <tr><td><strong>POST</strong></td><td>Create new</td><td>Place an order</td></tr>
+    <tr><td><strong>PUT</strong></td><td>Replace/update fully</td><td>Update settings</td></tr>
+    <tr><td><strong>PATCH</strong></td><td>Update a small part</td><td>Verify a payment slip</td></tr>
+    <tr><td><strong>DELETE</strong></td><td>Remove</td><td>Delete a scheme</td></tr>
+  </table>
+  <div class="box analogy"><span class="tag">📚 Analogy — a library</span> GET = read a book · POST = add a new book · PATCH = fix one page · DELETE = throw a book away.</div>
+
+  <h2>4. Status codes (the answer's mood)</h2>
+  <table>
+    <tr><th>Code</th><th>Meaning</th><th>When</th></tr>
+    <tr><td><strong>200</strong></td><td>OK</td><td>It worked</td></tr>
+    <tr><td><strong>201</strong></td><td>Created</td><td>New thing made (order placed)</td></tr>
+    <tr><td><strong>400</strong></td><td>Bad request</td><td>You sent something wrong</td></tr>
+    <tr><td><strong>401</strong></td><td>Unauthorized</td><td>Not logged in</td></tr>
+    <tr><td><strong>403</strong></td><td>Forbidden</td><td>Logged in but not allowed</td></tr>
+    <tr><td><strong>404</strong></td><td>Not found</td><td>That thing doesn't exist</td></tr>
+    <tr><td><strong>409</strong></td><td>Conflict</td><td>Clash (return already exists)</td></tr>
+    <tr><td><strong>500</strong></td><td>Server error</td><td>Something broke on the server</td></tr>
+  </table>
+
+  <h2>5. JSON — how data is written</h2>
+  <p><strong>JSON</strong> is labelled data in text. <code>{ }</code> = object, <code>[ ]</code> = list.</p>
+  <pre><code>{
+  "name": "Fresh Wheat",
+  "price": 1200,
+  "stock": 50,
+  "category": "Grains",
+  "images": ["https://res.cloudinary.com/.../wheat.jpg"]
+}</code></pre>
+
+  <h2>6. A real request &amp; response</h2>
+  <p><strong>Buyer places an order</strong> — the app sends:</p>
+  <pre><code>POST /api/orders            (login token in the header)
+Body: { shippingAddress: {...}, paymentMethod: "online", deliverySlot: {...} }</code></pre>
+  <p><strong>Backend answers:</strong></p>
+  <pre><code>201 Created
+{ "success": true, "order": { "_id": "989fd666", "status": "pending", "totalAmount": 22370 } }</code></pre>
+  <div class="flow">
+    <span class="node">App</span><span class="arrow">POST /api/orders →</span>
+    <span class="node">Backend</span><span class="arrow">save →</span>
+    <span class="node muted">Database</span>
+  </div>
+
+  <h2>Key terms</h2>
+  <dl class="terms">
+    <dt>Request / Response</dt><dd>The message a client sends / the server's reply.</dd>
+    <dt>Endpoint</dt><dd>One address + method on the API.</dd>
+    <dt>Header</dt><dd>Extra info with a request (e.g. the login token).</dd>
+    <dt>Body</dt><dd>The JSON data sent with POST/PUT/PATCH.</dd>
+  </dl>
+
+  <div class="viva">
+    <h3>🎤 Viva Questions</h3>
+    <div class="qa"><div class="q">Q1. Difference between client and server?</div><div class="a">Client asks (app, admin site); server answers (backend).</div></div>
+    <div class="qa"><div class="q">Q2. What is an API endpoint? Example?</div><div class="a">One address + method the server offers, e.g. <code>GET /api/products</code>.</div></div>
+    <div class="qa"><div class="q">Q3. GET vs POST?</div><div class="a">GET reads data; POST creates new data.</div></div>
+    <div class="qa"><div class="q">Q4. 401 vs 403?</div><div class="a">401 = not logged in; 403 = logged in but not allowed.</div></div>
+    <div class="qa"><div class="q">Q5. What format does data travel in, and why?</div><div class="a">JSON — simple, readable text that both the React front-ends and Node backend understand.</div></div>
+  </div>
+
+  <div class="daynav">
+    <a href="day-01.html">← Day 1</a>
+    <a href="index.html">All Days</a>
+    <a href="day-03.html">Next: The Database →</a>
+  </div>
+
+</div>
+</main>
+<footer><div class="wrap"><strong>Day 2</strong> · Kamiyab Kisaan Project Course</div></footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day 5 — Backend Part 2 | Kamiyab Kisaan Course</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">KK</span> Kamiyab Kisaan — Project Course</div>
+    <a href="index.html">← All Days</a>
+  </div>
+</div>
+
+<header class="day-head">
+  <div class="wrap">
+    <span class="badge">Day 5</span>
+    <h1>Backend Part 2 — Login &amp; Security</h1>
+    <p class="sub">How users log in safely and how the backend knows who can do what.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="learn">
+    <h3>🎯 What you'll learn today</h3>
+    <ul>
+      <li>How passwords are stored safely (<strong>bcrypt</strong>).</li>
+      <li>What a <strong>JWT token</strong> is and how login works.</li>
+      <li><strong>OTP</strong> email verification &amp; password reset.</li>
+      <li><strong>Roles</strong> &amp; authorization, plus <strong>Google login</strong> &amp; rate limiting.</li>
+    </ul>
+  </div>
+
+  <h2>1. Passwords are never stored as plain text</h2>
+  <p>We <strong>hash</strong> passwords with <strong>bcrypt</strong> — a one-way scramble.</p>
+  <pre><code>// register
+user.password = await bcrypt.hash(plainPassword, 10);
+// login
+const ok = await bcrypt.compare(typedPassword, user.password); // true / false</code></pre>
+  <div class="box analogy"><span class="tag">🧃 Analogy</span> Hashing is like turning fruit into juice — easy to do, impossible to reverse.</div>
+
+  <h2>2. JWT — staying logged in</h2>
+  <p>After a correct login, the server gives a <strong>JWT</strong> (a signed ID card). The client sends it with every request:</p>
+  <pre><code>Authorization: Bearer &lt;token&gt;</code></pre>
+  <div class="flow">
+    <span class="node">Login OK</span><span class="arrow">→</span>
+    <span class="node">Server makes JWT</span><span class="arrow">→</span>
+    <span class="node">Client saves it</span><span class="arrow">→</span>
+    <span class="node alt">Sent on every request</span>
+  </div>
+  <div class="box tip"><span class="tag">Why JWT</span> The server need not remember every user — the signed token itself proves identity. Ours expire after 7 days.</div>
+
+  <h2>3. OTP — email verification &amp; reset</h2>
+  <p>On register, the backend emails a <strong>6-digit OTP</strong> via <strong>Nodemailer</strong>; you type it
+     back to verify. The same idea resets a forgotten password. Codes <strong>expire</strong> (e.g. 10 min).</p>
+
+  <h2>4. Roles &amp; Authorization (RBAC)</h2>
+  <p><strong>Authentication</strong> = "who are you?"; <strong>authorization</strong> = "what may you do?".
+     Every user has a role.</p>
+  <pre><code>router.get("/", verifyToken, isAdmin, getAllReturns);            // admin only
+router.get("/seller", verifyToken, isFarmer, getSellerReturns); // sellers only</code></pre>
+  <table>
+    <tr><th>Guard</th><th>Allows</th></tr>
+    <tr><td><code>verifyToken</code></td><td>Any logged-in user</td></tr>
+    <tr><td><code>isBuyer</code></td><td>Buyers</td></tr>
+    <tr><td><code>isFarmer</code></td><td>Sellers</td></tr>
+    <tr><td><code>isAdmin</code></td><td>Admins</td></tr>
+  </table>
+  <div class="box note"><span class="tag">Note</span> A buyer hitting an admin route gets <strong>403 Forbidden</strong>.</div>
+
+  <h2>5. Google/Facebook login &amp; rate limiting</h2>
+  <ul>
+    <li><strong>OAuth</strong> (via Passport) lets users log in with Google/Facebook — new emails become buyer accounts automatically.</li>
+    <li><strong>Rate limiting</strong> stops password-guessing — e.g. 5 login tries / 15 min per IP.</li>
+  </ul>
+
+  <h2>Key terms</h2>
+  <dl class="terms">
+    <dt>Hashing / bcrypt</dt><dd>One-way password scrambling.</dd>
+    <dt>Authentication / Authorization</dt><dd>Who you are / what you may do.</dd>
+    <dt>JWT</dt><dd>A signed token proving identity on each request.</dd>
+    <dt>OTP</dt><dd>A one-time code sent by email.</dd>
+    <dt>OAuth</dt><dd>Login using Google/Facebook.</dd>
+  </dl>
+
+  <div class="viva">
+    <h3>🎤 Viva Questions</h3>
+    <div class="qa"><div class="q">Q1. How are passwords stored?</div><div class="a">Hashed with bcrypt (one-way); login uses <code>bcrypt.compare</code>.</div></div>
+    <div class="qa"><div class="q">Q2. What is a JWT and how is it used?</div><div class="a">A signed token issued at login; sent in the Authorization header each request; verified by the server.</div></div>
+    <div class="qa"><div class="q">Q3. Authentication vs authorization?</div><div class="a">Authentication = who you are; authorization = what you can do (role checks).</div></div>
+    <div class="qa"><div class="q">Q4. How does role-based access work?</div><div class="a">Each user has a role; middleware like <code>isAdmin</code>/<code>isFarmer</code> guards routes; wrong role → 403.</div></div>
+    <div class="qa"><div class="q">Q5. What is OTP used for?</div><div class="a">Email verification at registration and password reset, via a time-limited 6-digit code.</div></div>
+  </div>
+
+  <div class="daynav">
+    <a href="day-04.html">← Day 4</a>
+    <a href="index.html">All Days</a>
+    <a href="day-06.html">Next: Backend Part 3 →</a>
+  </div>
+
+</div>
+</main>
+<footer><div class="wrap"><strong>Day 5</strong> · Kamiyab Kisaan Project Course</div></footer>
+</body>
+</html>

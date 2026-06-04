@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day 8 — Mobile App Part 2 | Kamiyab Kisaan Course</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">KK</span> Kamiyab Kisaan — Project Course</div>
+    <a href="index.html">← All Days</a>
+  </div>
+</div>
+
+<header class="day-head">
+  <div class="wrap">
+    <span class="badge">Day 8</span>
+    <h1>Mobile App Part 2 — State, API &amp; the Buyer Journey</h1>
+    <p class="sub">How the app remembers things, talks to the backend, and the full buyer flow.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="learn">
+    <h3>🎯 What you'll learn today</h3>
+    <ul>
+      <li><strong>State management</strong> with the <strong>Context API</strong>.</li>
+      <li>The <strong>API layer</strong> &amp; <strong>AsyncStorage</strong>.</li>
+      <li>The complete <strong>buyer journey</strong>.</li>
+    </ul>
+  </div>
+
+  <h2>1. State management — Context API</h2>
+  <p>Data needed by many screens lives in a <strong>Context</strong> (a shared box any screen can read).</p>
+  <div class="box analogy"><span class="tag">📌 Analogy</span> A shared noticeboard — any room reads/updates it without passing notes around.</div>
+  <table>
+    <tr><th>Context</th><th>Holds</th><th>Used for</th></tr>
+    <tr><td>CartContext</td><td>cart items &amp; count</td><td>cart badge, add/remove</td></tr>
+    <tr><td>WishlistContext</td><td>saved products</td><td>wishlist heart</td></tr>
+    <tr><td>NotificationContext</td><td>unread count</td><td>bell badge</td></tr>
+    <tr><td>ChatContext</td><td>unread messages, socket</td><td>chat badge, real-time</td></tr>
+    <tr><td>TranslationContext</td><td>language &amp; text</td><td>English / Urdu / Punjabi (RTL)</td></tr>
+    <tr><td>LocationContext</td><td>user location</td><td>nearby products, delivery</td></tr>
+  </table>
+
+  <h2>2. The API layer — talking to the backend</h2>
+  <p>All calls go through <code>apiRequest()</code> in <code>services/api.ts</code>:</p>
+  <pre><code>apiRequest(endpoint, method="GET", body?, token?, isMultipart?)</code></pre>
+  <p>It adds the base URL, attaches the JWT token, sends/receives JSON, and times out after 30s. Feature
+     <strong>services</strong> wrap it:</p>
+  <pre><code>// returns.ts
+export const getMyReturns = () =&gt; apiRequest("/returns/my", "GET", undefined, token);</code></pre>
+
+  <h2>3. AsyncStorage — memory on the phone</h2>
+  <p>Stores small data that survives restarts: the <strong>login token</strong>, <strong>role</strong>, and
+     <strong>language</strong>. On launch the app reads the token to decide login vs dashboard.</p>
+
+  <h2>4. The complete buyer journey 🛒</h2>
+  <div class="flow">
+    <span class="node">Products</span><span class="arrow">→</span>
+    <span class="node">Product Detail</span><span class="arrow">→</span>
+    <span class="node">Cart</span><span class="arrow">→</span>
+    <span class="node">Checkout</span><span class="arrow">→</span>
+    <span class="node">Payment</span>
+  </div>
+  <div class="flow">
+    <span class="node">Order placed</span><span class="arrow">→</span>
+    <span class="node">Orders list</span><span class="arrow">→</span>
+    <span class="node alt">Track / Chat / Invoice</span><span class="arrow">→</span>
+    <span class="node">Return (after delivery)</span>
+  </div>
+  <p>Each step calls the matching backend endpoint (<code>/products, /cart, /checkout, /orders, /returns</code>).</p>
+
+  <h2>5. Extra buyer features</h2>
+  <ul>
+    <li><strong>Wishlist</strong> — save products, get sale / back-in-stock alerts.</li>
+    <li><strong>Nearby products</strong> — uses the phone's location.</li>
+    <li><strong>Reviews</strong> — rate delivered products.</li>
+    <li><strong>Chat</strong> — message the seller (real-time).</li>
+    <li><strong>Invoice</strong> — download a PDF bill from list or detail.</li>
+  </ul>
+
+  <div class="viva">
+    <h3>🎤 Viva Questions</h3>
+    <div class="qa"><div class="q">Q1. How do you manage shared state?</div><div class="a">React's Context API — providers like CartContext, NotificationContext, ChatContext.</div></div>
+    <div class="qa"><div class="q">Q2. How does the app call the backend?</div><div class="a">A central <code>apiRequest</code> helper (base URL + JWT + JSON), wrapped by per-feature services.</div></div>
+    <div class="qa"><div class="q">Q3. What's in AsyncStorage and why?</div><div class="a">Token, role, language — so they persist between launches.</div></div>
+    <div class="qa"><div class="q">Q4. Describe the buyer journey.</div><div class="a">Browse → detail → cart → checkout → payment → order → track/chat → return/review.</div></div>
+    <div class="qa"><div class="q">Q5. Why a central API helper?</div><div class="a">Avoids repeating URL/token/JSON logic; keeps screens clean &amp; consistent.</div></div>
+  </div>
+
+  <div class="daynav">
+    <a href="day-07.html">← Day 7</a>
+    <a href="index.html">All Days</a>
+    <a href="day-09.html">Next: Mobile App Part 3 →</a>
+  </div>
+
+</div>
+</main>
+<footer><div class="wrap"><strong>Day 8</strong> · Kamiyab Kisaan Project Course</div></footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day 11 — Web Admin Part 2 | Kamiyab Kisaan Course</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">KK</span> Kamiyab Kisaan — Project Course</div>
+    <a href="index.html">← All Days</a>
+  </div>
+</div>
+
+<header class="day-head">
+  <div class="wrap">
+    <span class="badge">Day 11</span>
+    <h1>Web Admin Part 2 — Admin Features</h1>
+    <p class="sub">Every page of the admin panel and what the admin can do.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="learn">
+    <h3>🎯 What you'll learn today</h3>
+    <ul>
+      <li>Dashboard &amp; Analytics; Products approval.</li>
+      <li>Orders + payment verification + invoice.</li>
+      <li>Disputes &amp; Slips, Returns &amp; Policy, Schemes broadcast, Users, Moderation.</li>
+    </ul>
+  </div>
+
+  <h2>1. Dashboard &amp; Analytics</h2>
+  <p>The Dashboard (<code>/admin</code>) shows KPI cards (revenue, orders, products, users), a revenue chart, an
+     order-status donut, a category bar chart, recent orders, and a pending-products alert. Charts use <strong>Recharts</strong>.</p>
+
+  <h2>2. Products — the approval workflow</h2>
+  <div class="flow">
+    <span class="node">Seller adds (pending)</span><span class="arrow">→</span>
+    <span class="node alt">Admin reviews</span><span class="arrow">approve →</span>
+    <span class="node">visible to buyers</span><span class="arrow">reject →</span>
+    <span class="node muted">hidden</span>
+  </div>
+
+  <h2>3. Orders + payment verification + invoice</h2>
+  <ul>
+    <li><code>/admin/orders</code> lists all orders; <code>/admin/orders/[id]</code> is the detail page.</li>
+    <li>For online orders: see the <strong>slip image</strong> → <strong>Verify &amp; mark paid</strong> (also confirms the order), <strong>Reject</strong>, or <strong>Mark unpaid</strong>.</li>
+    <li><strong>Download invoice (PDF)</strong> from the row or detail page (jsPDF, with logo + company info).</li>
+  </ul>
+
+  <h2>4. Disputes &amp; Slips</h2>
+  <p><code>/admin/disputes</code> — the Resolution Centre with two tabs: <strong>Disputes</strong> (resolve with a note)
+     and <strong>Payment Slips</strong> (every online slip with its status; verify/reject/mark-unpaid).</p>
+
+  <h2>5. Returns &amp; Policy</h2>
+  <ul>
+    <li><strong>Return Requests</strong> — approve / reject / complete.</li>
+    <li><strong>Return Policy</strong> — window (days), restocking fee %, on/off, policy text.</li>
+    <li><strong>Late Fees</strong> — fair late-delivery report with waive/apply.</li>
+  </ul>
+  <div class="box tip"><span class="tag">Link</span> Policy values save to <strong>PlatformSettings</strong>, which the mobile app reads — so the app always shows current rules.</div>
+
+  <h2>6. Schemes (with broadcast)</h2>
+  <p><code>/admin/schemes</code> — manage govt schemes (CRUD) + a crawler. <strong>"Send to all"</strong> chooses
+     <strong>sellers / buyers / everyone</strong> and sends an in-app notification that opens the scheme.</p>
+
+  <h2>7. Other admin pages</h2>
+  <table>
+    <tr><th>Page</th><th>What the admin does</th></tr>
+    <tr><td><strong>Users</strong></td><td>View, verify, block/unblock, delete</td></tr>
+    <tr><td><strong>Moderation</strong></td><td>Hide/restore/delete reported reviews &amp; messages</td></tr>
+    <tr><td><strong>Weather</strong></td><td>City weather + crop advisory</td></tr>
+    <tr><td><strong>Categories / Settings</strong></td><td>Manage categories / profile, theme, password</td></tr>
+  </table>
+
+  <div class="viva">
+    <h3>🎤 Viva Questions</h3>
+    <div class="qa"><div class="q">Q1. Product approval workflow?</div><div class="a">Sellers add as "pending"; admin approves (visible) or rejects with a reason (hidden).</div></div>
+    <div class="qa"><div class="q">Q2. What can admin do about online payments?</div><div class="a">View the slip and verify (paid + confirm), reject, or mark unpaid — order page or slips tab.</div></div>
+    <div class="qa"><div class="q">Q3. Where is the return policy set?</div><div class="a"><code>/admin/returns</code> → Return Policy; saved to PlatformSettings, read by the app.</div></div>
+    <div class="qa"><div class="q">Q4. How to send a scheme to users?</div><div class="a">"Send to all" with audience (sellers/buyers/everyone) → in-app notifications.</div></div>
+    <div class="qa"><div class="q">Q5. How are invoices generated?</div><div class="a">In-browser with jsPDF (logo + company info); from order list or detail.</div></div>
+  </div>
+
+  <div class="daynav">
+    <a href="day-10.html">← Day 10</a>
+    <a href="index.html">All Days</a>
+    <a href="day-12.html">Next: Putting It Together →</a>
+  </div>
+
+</div>
+</main>
+<footer><div class="wrap"><strong>Day 11</strong> · Kamiyab Kisaan Project Course</div></footer>
+</body>
+</html>

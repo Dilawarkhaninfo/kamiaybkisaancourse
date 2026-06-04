@@ -1,0 +1,191 @@
+/* Kamiyab Kisaan — Project Learning Course
+   Shared stylesheet for all day pages + the home hub. Simple, clean, printable. */
+
+:root {
+  --green: #008507;
+  --green-dark: #2E7D32;
+  --green-light: #4CAF50;
+  --green-50: #E8F5E9;
+  --green-100: #DCFCE7;
+  --ink: #111827;
+  --muted: #6B7280;
+  --line: #E5E7EB;
+  --bg: #F6F8F6;
+  --card: #FFFFFF;
+  --code-bg: #0f172a;
+  --code-ink: #e2e8f0;
+  --amber: #F59E0B;
+  --amber-bg: #FFFBEB;
+  --blue: #2563EB;
+  --blue-bg: #EFF6FF;
+  --radius: 14px;
+  --shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+  color: #fff;
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.topbar .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .3px; }
+.topbar .brand .logo {
+  width: 34px; height: 34px; border-radius: 9px; background: #fff; color: var(--green);
+  display: grid; place-items: center; font-weight: 900; font-size: 15px;
+}
+.topbar a { color: #fff; text-decoration: none; opacity: .92; font-weight: 600; font-size: 14px; }
+.topbar a:hover { opacity: 1; text-decoration: underline; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+  color: #fff; padding: 40px 0 54px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 34px; letter-spacing: -.5px; }
+.hero p { margin: 0; opacity: .92; max-width: 680px; }
+.hero .pill {
+  display: inline-block; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.25);
+  padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 14px;
+}
+
+/* ---------- Day header (inside day pages) ---------- */
+.day-head {
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+  color: #fff; padding: 30px 0 40px;
+}
+.day-head .badge {
+  display: inline-block; background: rgba(255,255,255,.2); padding: 5px 12px; border-radius: 999px;
+  font-weight: 800; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px;
+}
+.day-head h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -.4px; }
+.day-head .sub { opacity: .92; margin: 0; }
+
+/* ---------- Content ---------- */
+main { padding: 30px 0 70px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px 24px; margin: 18px 0; box-shadow: var(--shadow);
+}
+h2 { color: var(--green-dark); font-size: 22px; margin: 28px 0 10px; }
+h3 { color: var(--ink); font-size: 18px; margin: 20px 0 8px; }
+p { margin: 10px 0; }
+ul, ol { margin: 10px 0; padding-left: 24px; }
+li { margin: 6px 0; }
+strong { color: var(--ink); }
+a { color: var(--green); }
+
+/* learn list */
+.learn { background: var(--green-50); border: 1px solid #BBF7D0; border-radius: var(--radius); padding: 16px 22px; }
+.learn h3 { margin-top: 0; color: var(--green-dark); }
+
+/* analogy / tip boxes */
+.box { border-radius: var(--radius); padding: 14px 18px; margin: 16px 0; border: 1px solid var(--line); }
+.box .tag { font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; display: block; margin-bottom: 4px; }
+.box.analogy { background: var(--amber-bg); border-color: #FDE68A; }
+.box.analogy .tag { color: var(--amber); }
+.box.note { background: var(--blue-bg); border-color: #BFDBFE; }
+.box.note .tag { color: var(--blue); }
+.box.tip { background: var(--green-50); border-color: #BBF7D0; }
+.box.tip .tag { color: var(--green-dark); }
+
+/* code */
+pre {
+  background: var(--code-bg); color: var(--code-ink); padding: 16px 18px; border-radius: 12px;
+  overflow-x: auto; font-size: 13.5px; line-height: 1.55; margin: 14px 0;
+}
+code { font-family: "JetBrains Mono", Consolas, monospace; }
+p code, li code, td code {
+  background: #eef2ee; color: var(--green-dark); padding: 1px 6px; border-radius: 6px; font-size: 13px;
+}
+
+/* tables */
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14.5px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--green-50); color: var(--green-dark); font-weight: 700; }
+tr:hover td { background: #fafdfa; }
+
+/* diagram (simple flow boxes) */
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0; }
+.flow .node {
+  background: var(--card); border: 2px solid var(--green); color: var(--green-dark);
+  border-radius: 10px; padding: 8px 14px; font-weight: 700; font-size: 14px; text-align: center;
+}
+.flow .node.alt { border-color: var(--blue); color: var(--blue); }
+.flow .node.muted { border-color: var(--muted); color: var(--muted); }
+.flow .arrow { color: var(--muted); font-weight: 800; }
+
+.stack { display: grid; gap: 8px; margin: 16px 0; }
+.layer { border-radius: 10px; padding: 12px 16px; font-weight: 600; border: 1px solid var(--line); }
+.layer .lt { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); font-weight: 800; }
+.layer.l1 { background: #E0F2FE; border-color: #BAE6FD; }
+.layer.l2 { background: var(--green-50); border-color: #BBF7D0; }
+.layer.l3 { background: #FEF9C3; border-color: #FDE68A; }
+
+/* viva Q&A */
+.viva { background: #fff; border: 2px dashed var(--green); border-radius: var(--radius); padding: 18px 22px; margin: 22px 0; }
+.viva h3 { color: var(--green-dark); margin-top: 0; }
+.qa { margin: 12px 0; padding: 12px 14px; background: var(--green-50); border-radius: 10px; }
+.qa .q { font-weight: 800; color: var(--ink); }
+.qa .a { margin-top: 4px; color: #374151; }
+
+/* key terms */
+.terms dt { font-weight: 800; color: var(--green-dark); margin-top: 10px; }
+.terms dd { margin: 2px 0 8px; color: #374151; }
+
+/* day nav */
+.daynav { display: flex; justify-content: space-between; gap: 10px; margin: 30px 0 10px; flex-wrap: wrap; }
+.daynav a {
+  text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 16px; font-weight: 700; color: var(--green-dark); box-shadow: var(--shadow);
+}
+.daynav a:hover { background: var(--green-50); }
+.daynav a.disabled { opacity: .4; pointer-events: none; }
+
+/* home grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin: 24px 0; }
+.daycard {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+  box-shadow: var(--shadow); text-decoration: none; color: inherit; display: block; transition: transform .12s, box-shadow .12s;
+  border-top: 4px solid var(--green);
+}
+.daycard:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0,0,0,.1); }
+.daycard .num { font-size: 12px; font-weight: 800; color: var(--green); letter-spacing: 1px; text-transform: uppercase; }
+.daycard h3 { margin: 6px 0 6px; font-size: 17px; }
+.daycard p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.daycard .chips { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.chip.be { background: #DBEAFE; color: #1D4ED8; }
+.chip.mob { background: var(--green-100); color: var(--green-dark); }
+.chip.web { background: #F3E8FF; color: #7E22CE; }
+.chip.core { background: #FEF3C7; color: #B45309; }
+
+footer { background: #0f1f12; color: #cbd5cb; padding: 26px 0; text-align: center; font-size: 13px; }
+footer strong { color: #fff; }
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 26px; }
+  .day-head h1 { font-size: 23px; }
+  .flow { flex-direction: column; align-items: stretch; }
+  .flow .arrow { text-align: center; }
+}

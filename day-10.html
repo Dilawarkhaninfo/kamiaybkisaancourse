@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day 10 — Web Admin Part 1 | Kamiyab Kisaan Course</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">KK</span> Kamiyab Kisaan — Project Course</div>
+    <a href="index.html">← All Days</a>
+  </div>
+</div>
+
+<header class="day-head">
+  <div class="wrap">
+    <span class="badge">Day 10</span>
+    <h1>Web Admin Part 1 — Next.js, React &amp; TypeScript</h1>
+    <p class="sub">The admin website: its tools, structure, and how it stays admin-only.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="learn">
+    <h3>🎯 What you'll learn today</h3>
+    <ul>
+      <li>What <strong>Next.js</strong>, <strong>React</strong>, and <strong>TypeScript</strong> are.</li>
+      <li>How the admin site is <strong>organised</strong> &amp; <strong>protected</strong>.</li>
+      <li>How it <strong>talks to the backend</strong> (Axios + services).</li>
+    </ul>
+  </div>
+
+  <h2>1. The tools</h2>
+  <table>
+    <tr><th>Tool</th><th>In simple words</th></tr>
+    <tr><td><strong>React</strong></td><td>Build the UI from components</td></tr>
+    <tr><td><strong>Next.js</strong></td><td>React framework for full websites (routing, pages, layouts)</td></tr>
+    <tr><td><strong>TypeScript</strong></td><td>JavaScript + types — catches mistakes early</td></tr>
+    <tr><td><strong>Tailwind CSS</strong></td><td>Styling with small utility classes</td></tr>
+    <tr><td><strong>Radix / shadcn</strong></td><td>Ready-made components (dialogs, dropdowns)</td></tr>
+    <tr><td><strong>Recharts</strong></td><td>Charts for the dashboard</td></tr>
+    <tr><td><strong>Axios</strong></td><td>Calls the backend API</td></tr>
+  </table>
+  <div class="box note"><span class="tag">Note</span> The admin panel is a <strong>website</strong> (opened in a browser) but talks to the <strong>same backend</strong> as the app.</div>
+
+  <h2>2. App Router &amp; folder structure</h2>
+  <p>Next.js turns <strong>folders into pages</strong> — each folder with <code>page.tsx</code> becomes a URL:</p>
+  <pre><code>src/app/
+  ├─ login/page.tsx          → /login
+  └─ (admin)/                ← route group (brackets = not in URL)
+      ├─ layout.tsx          ← shared layout + auth guard
+      └─ admin/
+          ├─ page.tsx        → /admin   (Dashboard)
+          ├─ products/  orders/ (+[id])  disputes/
+          ├─ returns/   schemes/  users/
+          └─ moderation/ weather/ analytics/ settings/</code></pre>
+
+  <h2>3. How the site is protected (admin-only)</h2>
+  <ol>
+    <li>Admin logs in at <code>/login</code> → backend returns a <strong>JWT</strong>, saved in <strong>localStorage</strong>.</li>
+    <li>The <code>(admin)/layout.tsx</code> checks <code>role === "admin"</code> on every page.</li>
+    <li>Not an admin → <strong>redirect to /login</strong>.</li>
+  </ol>
+  <div class="flow">
+    <span class="node">Open /admin</span><span class="arrow">→</span>
+    <span class="node alt">layout checks role</span><span class="arrow">admin? →</span>
+    <span class="node">show page</span><span class="arrow">no →</span>
+    <span class="node muted">redirect /login</span>
+  </div>
+
+  <h2>4. Talking to the backend (Axios + services)</h2>
+  <p>An Axios instance attaches the token from localStorage; components use <strong>service files</strong>:</p>
+  <pre><code>// services/returns.service.ts
+export const getAllReturns = async (status?) =&gt; {
+  const { data } = await api.get(`/returns${status ? `?status=${status}` : ""}`);
+  return data;
+};</code></pre>
+
+  <h2>5. How a page loads data</h2>
+  <div class="flow">
+    <span class="node">loading = true</span><span class="arrow">→</span>
+    <span class="node">useEffect fetch</span><span class="arrow">→</span>
+    <span class="node">show data</span><span class="arrow">error →</span>
+    <span class="node muted">toast</span>
+  </div>
+  <p>Some pages auto-refresh every few seconds (e.g. orders ~15s).</p>
+
+  <div class="viva">
+    <h3>🎤 Viva Questions</h3>
+    <div class="qa"><div class="q">Q1. What is the admin panel built with?</div><div class="a">Next.js (React) + TypeScript, Tailwind, Radix/shadcn, Recharts, Axios.</div></div>
+    <div class="qa"><div class="q">Q2. How does Next.js routing work?</div><div class="a">App Router — each folder with <code>page.tsx</code> is a URL; <code>(admin)</code> is a route group sharing a layout.</div></div>
+    <div class="qa"><div class="q">Q3. How is it kept admin-only?</div><div class="a">JWT in localStorage; the (admin) layout checks role is "admin" and redirects otherwise.</div></div>
+    <div class="qa"><div class="q">Q4. Why TypeScript?</div><div class="a">Types catch mistakes (like a wrong field name) before running.</div></div>
+    <div class="qa"><div class="q">Q5. How does it call the backend?</div><div class="a">An Axios instance with the token, wrapped by per-feature services.</div></div>
+  </div>
+
+  <div class="daynav">
+    <a href="day-09.html">← Day 9</a>
+    <a href="index.html">All Days</a>
+    <a href="day-11.html">Next: Web Admin Part 2 →</a>
+  </div>
+
+</div>
+</main>
+<footer><div class="wrap"><strong>Day 10</strong> · Kamiyab Kisaan Project Course</div></footer>
+</body>
+</html>

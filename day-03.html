@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day 3 — The Database | Kamiyab Kisaan Course</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">KK</span> Kamiyab Kisaan — Project Course</div>
+    <a href="index.html">← All Days</a>
+  </div>
+</div>
+
+<header class="day-head">
+  <div class="wrap">
+    <span class="badge">Day 3</span>
+    <h1>The Database — MongoDB &amp; Data Models</h1>
+    <p class="sub">Where all the data lives, and the main "tables" of our project.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="learn">
+    <h3>🎯 What you'll learn today</h3>
+    <ul>
+      <li>What a database is and why we use <strong>MongoDB</strong>.</li>
+      <li><strong>Collections</strong> vs <strong>documents</strong> (tables vs rows).</li>
+      <li>What <strong>Mongoose</strong> and a <strong>schema</strong> are.</li>
+      <li>The main <strong>data models</strong> and how they connect.</li>
+    </ul>
+  </div>
+
+  <h2>1. What is a database?</h2>
+  <p>A <strong>database</strong> stores data permanently and safely. We use <strong>MongoDB</strong>, a
+  <strong>NoSQL</strong> database that stores data as flexible <strong>documents</strong> (which look like JSON).</p>
+  <div class="box analogy"><span class="tag">🗄️ Analogy — a filing cabinet</span> Each <strong>drawer</strong> is a <em>collection</em> ("Products"); each <strong>file</strong> inside is a <em>document</em> (one product).</div>
+  <table>
+    <tr><th>SQL word</th><th>MongoDB word</th><th>In our project</th></tr>
+    <tr><td>Table</td><td><strong>Collection</strong></td><td><code>users</code>, <code>products</code>, <code>orders</code></td></tr>
+    <tr><td>Row</td><td><strong>Document</strong></td><td>one user / product / order</td></tr>
+    <tr><td>Column</td><td><strong>Field</strong></td><td><code>name</code>, <code>price</code>, <code>stock</code></td></tr>
+  </table>
+
+  <h2>2. Mongoose &amp; Schemas</h2>
+  <p>We use <strong>Mongoose</strong> to talk to MongoDB. It defines a <strong>schema</strong> (shape/rules) and
+     gives functions like <code>find()</code>, <code>create()</code>, <code>save()</code>.</p>
+  <pre><code>const productSchema = new mongoose.Schema({
+  name:    { type: String, required: true },
+  price:   { type: Number, required: true },
+  stock:   { type: Number, default: 0 },
+  status:  { type: String, enum: ["pending","approved","rejected"], default: "pending" },
+  farmer_id: { type: mongoose.Schema.Types.ObjectId, ref: "User" }, // who owns it
+});</code></pre>
+  <ul>
+    <li><code>required: true</code> → must be provided.</li>
+    <li><code>enum</code> → only allowed values.</li>
+    <li><code>ref: "User"</code> → links to a User document (a relationship).</li>
+  </ul>
+
+  <h2>3. The main models</h2>
+  <table>
+    <tr><th>Model</th><th>Stores</th><th>Key fields</th></tr>
+    <tr><td><strong>User</strong></td><td>Everyone (buyer/seller/admin)</td><td>name, email, password, role, location</td></tr>
+    <tr><td><strong>Product</strong></td><td>Items for sale</td><td>name, price, stock, status, farmer_id, images</td></tr>
+    <tr><td><strong>Order</strong></td><td>Purchases</td><td>buyer, items[], totalAmount, status, paymentStatus</td></tr>
+    <tr><td><strong>Return</strong></td><td>Return requests</td><td>order, buyer, seller, reason, status, refundAmount</td></tr>
+    <tr><td><strong>Scheme</strong></td><td>Govt schemes</td><td>title, category, provinces[], amount, deadline</td></tr>
+    <tr><td><strong>Notification</strong></td><td>In-app alerts</td><td>user, title, message, type, isRead</td></tr>
+    <tr><td><strong>PlatformSettings</strong></td><td>Rules (one doc)</td><td>returnPolicy, lateFee</td></tr>
+  </table>
+  <div class="box tip"><span class="tag">Note</span> One <strong>User</strong> model holds all roles, separated by a <code>role</code> field — a <strong>role-discriminated</strong> collection.</div>
+
+  <h2>4. How models connect</h2>
+  <p>Documents link with <strong>ObjectId references</strong> (<code>ref</code>):</p>
+  <pre><code>User (seller)  ◀── farmer_id ── Product
+User (buyer)   ◀── buyer ────── Order ── items[] ── Product
+Order          ◀── order ─────── Return ── buyer / seller / product</code></pre>
+  <p>So from an Order we can find the buyer, each product, and each item's seller.</p>
+
+  <h2>5. Special case — the multi-seller Order</h2>
+  <p>One order can contain products from <strong>different sellers</strong>. The order has an <code>items[]</code>
+     list, and <strong>each item</strong> has its own <code>farmer_id</code> and <code>status</code>.</p>
+  <pre><code>Order #989
+ ├─ item: Wheat  (seller A)  status: shipped
+ ├─ item: Corn   (seller A)  status: pending
+ └─ item: Eggs   (seller B)  status: delivered</code></pre>
+
+  <h2>Key terms</h2>
+  <dl class="terms">
+    <dt>MongoDB</dt><dd>Our NoSQL database.</dd>
+    <dt>Collection / Document / Field</dt><dd>Table / row / column.</dd>
+    <dt>Mongoose</dt><dd>Library to talk to MongoDB from Node.</dd>
+    <dt>Schema</dt><dd>The shape &amp; rules of a document.</dd>
+    <dt>ObjectId / ref</dt><dd>How one document links to another.</dd>
+  </dl>
+
+  <div class="viva">
+    <h3>🎤 Viva Questions</h3>
+    <div class="qa"><div class="q">Q1. Which database, and what type?</div><div class="a">MongoDB — a NoSQL document database storing JSON-like documents.</div></div>
+    <div class="qa"><div class="q">Q2. What is Mongoose?</div><div class="a">A library to define schemas and read/write MongoDB from Node.js.</div></div>
+    <div class="qa"><div class="q">Q3. What is a schema?</div><div class="a">The defined shape &amp; rules of a document: fields, types, required, allowed values.</div></div>
+    <div class="qa"><div class="q">Q4. How are different roles stored?</div><div class="a">In one <code>User</code> collection with a <code>role</code> field (buyer/seller/admin).</div></div>
+    <div class="qa"><div class="q">Q5. How does an order support multiple sellers?</div><div class="a">It has an <code>items[]</code> array; each item carries its own <code>farmer_id</code> and <code>status</code>.</div></div>
+  </div>
+
+  <div class="daynav">
+    <a href="day-02.html">← Day 2</a>
+    <a href="index.html">All Days</a>
+    <a href="day-04.html">Next: Backend Part 1 →</a>
+  </div>
+
+</div>
+</main>
+<footer><div class="wrap"><strong>Day 3</strong> · Kamiyab Kisaan Project Course</div></footer>
+</body>
+</html>

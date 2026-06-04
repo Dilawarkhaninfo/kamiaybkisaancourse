@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day 4 — Backend Part 1 | Kamiyab Kisaan Course</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">KK</span> Kamiyab Kisaan — Project Course</div>
+    <a href="index.html">← All Days</a>
+  </div>
+</div>
+
+<header class="day-head">
+  <div class="wrap">
+    <span class="badge">Day 4</span>
+    <h1>Backend Part 1 — Node.js, Express &amp; Structure</h1>
+    <p class="sub">The server: its tools and how the code is organised.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="learn">
+    <h3>🎯 What you'll learn today</h3>
+    <ul>
+      <li>What <strong>Node.js</strong> and <strong>Express</strong> are.</li>
+      <li>The <strong>request journey</strong>: route → middleware → controller → model → database.</li>
+      <li>How the backend code is <strong>organised</strong> (feature-modular).</li>
+      <li>What <strong>middleware</strong> is.</li>
+    </ul>
+  </div>
+
+  <h2>1. Node.js and Express</h2>
+  <ul>
+    <li><strong>Node.js</strong> runs <strong>JavaScript on the server</strong> — one language everywhere.</li>
+    <li><strong>Express</strong> makes it easy to define routes and handle requests.</li>
+  </ul>
+  <pre><code>import express from "express";
+const app = express();
+app.get("/api/products", (req, res) => res.json({ products: [...] }));
+app.listen(5000); // server waits for requests on port 5000</code></pre>
+
+  <h2>2. The request journey (important!)</h2>
+  <div class="flow">
+    <span class="node">Route</span><span class="arrow">→</span>
+    <span class="node alt">Middleware</span><span class="arrow">→</span>
+    <span class="node">Controller</span><span class="arrow">→</span>
+    <span class="node muted">Model</span><span class="arrow">→</span>
+    <span class="node muted">Database</span>
+  </div>
+  <ul>
+    <li><strong>Route</strong> — matches URL + method (e.g. <code>POST /api/orders</code>).</li>
+    <li><strong>Middleware</strong> — runs before the controller to check things (logged in? valid data?).</li>
+    <li><strong>Controller</strong> — does the work &amp; sends the response.</li>
+    <li><strong>Model</strong> — reads/writes the database (Mongoose).</li>
+  </ul>
+
+  <h2>3. How the backend is organised (feature-modular)</h2>
+  <p>Each feature has its own folder under <code>src/modules/</code>:</p>
+  <pre><code>src/modules/orders/
+  ├─ order.model.js        ← data shape (schema)
+  ├─ order.controller.js   ← logic (place order, cancel, refund…)
+  ├─ order.routes.js       ← the endpoints (URLs)
+  ├─ order.service.js      ← extra business logic
+  └─ order.validation.js   ← rules to check incoming data</code></pre>
+  <p>~17 feature folders: <code>auth, users, products, orders, cart, checkout, returns, schemes,
+     notifications, chat, reviews, admin, settings, geolocation, weather, moderation, faq</code>.</p>
+  <div class="box tip"><span class="tag">Why it's good</span> Each feature is self-contained. To change "returns", you only open the <code>returns</code> folder.</div>
+  <p>Supporting folders: <code>config/</code> (db, Cloudinary, mailer, Socket.IO, OAuth),
+     <code>middlewares/</code> (auth, errors, uploads, rate-limit), <code>utils/</code> (token, logger, email).</p>
+
+  <h2>4. The app's starting point</h2>
+  <ul>
+    <li><code>index.js</code> — starts the server, connects MongoDB, attaches Socket.IO.</li>
+    <li><code>app.js</code> — sets up Express &amp; mounts route groups.</li>
+  </ul>
+  <pre><code>app.use("/api/products", productRoutes);
+app.use("/api/orders",   orderRoutes);
+app.use("/api/returns",  returnRoutes);  // one line per feature</code></pre>
+
+  <h2>5. What is middleware?</h2>
+  <p>Middleware runs <em>between</em> the request and the controller. Only logged-in users can order:</p>
+  <pre><code>router.post("/", verifyToken, placeOrder);
+//                  ▲ checks login   ▲ runs only if login OK</code></pre>
+  <div class="box analogy"><span class="tag">🛡️ Analogy — a security guard</span> Checks your pass at the door before letting you into the room. If the check fails, it replies <code>401</code> and the controller never runs.</div>
+
+  <h2>Key terms</h2>
+  <dl class="terms">
+    <dt>Node.js</dt><dd>Runs JavaScript on the server.</dd>
+    <dt>Express</dt><dd>Framework to build the API easily.</dd>
+    <dt>Route / Controller</dt><dd>URL+method / the function that handles it.</dd>
+    <dt>Middleware</dt><dd>A checker that runs before the controller.</dd>
+    <dt>Feature-modular</dt><dd>Each feature has its own folder.</dd>
+  </dl>
+
+  <div class="viva">
+    <h3>🎤 Viva Questions</h3>
+    <div class="qa"><div class="q">Q1. What is Node.js and why use it?</div><div class="a">It runs JavaScript on the server, so one language is used across backend, mobile and web.</div></div>
+    <div class="qa"><div class="q">Q2. What is Express?</div><div class="a">A lightweight Node framework to define endpoints and handle requests.</div></div>
+    <div class="qa"><div class="q">Q3. What happens when a request arrives?</div><div class="a">Route → middleware (checks) → controller (logic) → model (MongoDB) → JSON response.</div></div>
+    <div class="qa"><div class="q">Q4. How is the backend organised?</div><div class="a">Feature-modular: each feature has its own folder with model, controller, routes, validation.</div></div>
+    <div class="qa"><div class="q">Q5. What is middleware? Example?</div><div class="a">A function before the controller, e.g. <code>verifyToken</code> blocks unauthenticated requests with 401.</div></div>
+  </div>
+
+  <div class="daynav">
+    <a href="day-03.html">← Day 3</a>
+    <a href="index.html">All Days</a>
+    <a href="day-05.html">Next: Backend Part 2 →</a>
+  </div>
+
+</div>
+</main>
+<footer><div class="wrap"><strong>Day 4</strong> · Kamiyab Kisaan Project Course</div></footer>
+</body>
+</html>

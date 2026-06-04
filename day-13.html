@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day 13 — The Big Topics | Kamiyab Kisaan Course</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">KK</span> Kamiyab Kisaan — Project Course</div>
+    <a href="index.html">← All Days</a>
+  </div>
+</div>
+
+<header class="day-head">
+  <div class="wrap">
+    <span class="badge">Day 13</span>
+    <h1>The Big Topics — Payments, Returns, Schemes, Geo, Security, Deploy</h1>
+    <p class="sub">The cross-cutting topics examiners love to ask about.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="learn">
+    <h3>🎯 What you'll learn today</h3>
+    <ul>
+      <li>Payments, returns &amp; late-fee policy, government schemes.</li>
+      <li>Geolocation (delivery fee &amp; nearby).</li>
+      <li>Security &amp; honest known gaps, and deployment.</li>
+    </ul>
+  </div>
+
+  <h2>1. Payments</h2>
+  <ul>
+    <li><strong>COD:</strong> stays <code>pending</code>, becomes <code>paid</code> on delivery.</li>
+    <li><strong>Online:</strong> buyer uploads a bank slip (→ Cloudinary); stays <code>pending</code> until the admin verifies it (paid / rejected / unpaid).</li>
+    <li><strong>Invoices:</strong> PDF bill (logo + company info) for buyer, seller, admin. Web uses jsPDF; app builds from HTML.</li>
+  </ul>
+  <div class="box note"><span class="tag">Honest point</span> No card gateway (Stripe/JazzCash) — payment is COD or manual bank transfer with admin verification. Normal for a final-year project.</div>
+
+  <h2>2. Returns &amp; late-fee policy</h2>
+  <ul>
+    <li>Admin sets the <strong>return policy</strong> in PlatformSettings (window, restocking %, on/off, text); the app reads it.</li>
+    <li>Buyers return a delivered item within the window; backend computes refund &amp; blocks duplicates.</li>
+    <li><strong>Fair late fees:</strong> small per-day fee with grace + cap, waivable by admin.</li>
+  </ul>
+
+  <h2>3. Government schemes</h2>
+  <p>Admin curates subsidies/loans/aid (plus a <strong>crawler</strong> for real Pakistani schemes) and can
+     <strong>broadcast</strong> to sellers/buyers/everyone; users open scheme details (deadline, eligibility, apply link).</p>
+
+  <h2>4. Geolocation</h2>
+  <p>Locations are <strong>GeoJSON points</strong> with a <strong>2dsphere index</strong>. This powers nearby
+     search, the distance-based <strong>delivery fee</strong>, and <strong>delivery-zone</strong> checks.</p>
+
+  <h2>5. Security (and honest gaps)</h2>
+  <p><strong>What we do:</strong> bcrypt hashing, JWT, role checks, OTP, login rate limiting, helmet headers, input validation.</p>
+  <div class="box analogy"><span class="tag">Honest gaps (say these calmly)</span> Secrets were committed (should be rotated/hidden); CORS is open; no automated tests; no payment gateway; no token refresh. Knowing these shows maturity.</div>
+
+  <h2>6. Deployment</h2>
+  <table>
+    <tr><th>Part</th><th>Hosted on</th></tr>
+    <tr><td>Backend</td><td>Vercel (serverless)</td></tr>
+    <tr><td>Database</td><td>MongoDB Atlas (cloud)</td></tr>
+    <tr><td>Web admin</td><td>Vercel</td></tr>
+    <tr><td>Mobile app</td><td>Android/iOS build (APK / store)</td></tr>
+    <tr><td>Images</td><td>Cloudinary</td></tr>
+  </table>
+  <p>Secrets (DB URL, JWT secret) live in <strong>environment variables</strong> (<code>.env</code>), never hard-coded.</p>
+
+  <div class="viva">
+    <h3>🎤 Viva Questions</h3>
+    <div class="qa"><div class="q">Q1. Payment methods?</div><div class="a">COD and online bank transfer with admin-verified slip. No card gateway.</div></div>
+    <div class="qa"><div class="q">Q2. How is the return window enforced?</div><div class="a">Admin sets it in PlatformSettings; backend checks delivery date vs window.</div></div>
+    <div class="qa"><div class="q">Q3. How are delivery fees calculated?</div><div class="a">From buyer–seller distance using MongoDB geo features at checkout.</div></div>
+    <div class="qa"><div class="q">Q4. Security measures?</div><div class="a">bcrypt, JWT, role-based access, OTP, rate limiting, helmet, validation.</div></div>
+    <div class="qa"><div class="q">Q5. Where is it deployed?</div><div class="a">Backend &amp; admin on Vercel, DB on Atlas, images on Cloudinary; app built for Android/iOS.</div></div>
+    <div class="qa"><div class="q">Q6. What would you improve for production?</div><div class="a">Hide/rotate secrets, restrict CORS, add tests, real payment gateway, token refresh.</div></div>
+  </div>
+
+  <div class="daynav">
+    <a href="day-12.html">← Day 12</a>
+    <a href="index.html">All Days</a>
+    <a href="day-14.html">Next: Viva Day →</a>
+  </div>
+
+</div>
+</main>
+<footer><div class="wrap"><strong>Day 13</strong> · Kamiyab Kisaan Project Course</div></footer>
+</body>
+</html>

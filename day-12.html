@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day 12 — Putting It Together | Kamiyab Kisaan Course</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">KK</span> Kamiyab Kisaan — Project Course</div>
+    <a href="index.html">← All Days</a>
+  </div>
+</div>
+
+<header class="day-head">
+  <div class="wrap">
+    <span class="badge">Day 12</span>
+    <h1>Putting It Together — A Full Order, End to End</h1>
+    <p class="sub">One real order across all three parts — the story you can tell in the viva.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="learn">
+    <h3>🎯 What you'll learn today</h3>
+    <ul>
+      <li>How buyer app, backend, admin panel, and seller app work together for one order.</li>
+      <li>The exact path of data at each step.</li>
+      <li>A 60-second story you can recite.</li>
+    </ul>
+  </div>
+
+  <h2>1. The cast</h2>
+  <ul>
+    <li>👩 <strong>Zeeshan (Buyer)</strong> — orders on the app.</li>
+    <li>🧑‍🌾 <strong>Fahad (Seller)</strong> — fulfils it (seller mode).</li>
+    <li>🛡️ <strong>Admin</strong> — verifies payment on the website.</li>
+    <li>🧠 <strong>Backend</strong> — coordinates &amp; stores in MongoDB.</li>
+  </ul>
+
+  <h2>2. The full journey (online payment)</h2>
+  <pre><code>1. BROWSE       Buyer app → GET /api/products → Backend → DB → list shown
+2. CART         Add items → POST /api/cart → Backend saves cart
+3. CHECKOUT     POST /api/checkout → Backend computes delivery fee (distance) + total
+4. PAY          Buyer chooses "online", uploads bank slip (image)
+5. PLACE ORDER  POST /api/orders → Backend uploads slip to Cloudinary,
+                creates Order (pending, paymentStatus: pending) → notifies seller
+6. VERIFY       Admin sees slip → "Verify & mark paid"
+                PATCH /api/admin/orders/:id/payment/verify → paid + status: confirmed
+                → notifies buyer "Payment verified"
+7. FULFIL       Seller app → confirm → ship (live tracking via Socket.IO)
+8. DELIVER      Seller marks delivered → buyer gets "Delivered"
+9. AFTER SALE   Buyer can: review, request a return, or download a PDF invoice
+10. RETURN      POST /api/returns → Backend checks window → Return (requested)
+                → Admin decides → Buyer & Seller both see the result</code></pre>
+
+  <h2>3. The journey as a picture</h2>
+  <div class="stack">
+    <div class="layer l2"><span class="lt">Buyer App</span> place order → Backend · receives "Payment verified" notification</div>
+    <div class="layer l1"><span class="lt">Backend (single source of truth)</span> stores in MongoDB · notifies seller &amp; buyer</div>
+    <div class="layer l3"><span class="lt">Admin Web</span> sees slip → verifies payment → order confirmed</div>
+    <div class="layer l2"><span class="lt">Seller App</span> confirm → ship (live tracking) → deliver</div>
+  </div>
+  <div class="box tip"><span class="tag">Key point</span> Everyone talks <strong>only</strong> to the backend — the single source of truth.</div>
+
+  <h2>4. Why this design is good (talking points)</h2>
+  <ul>
+    <li><strong>One brain (backend):</strong> rules in one place → consistency.</li>
+    <li><strong>Separation of roles:</strong> enforced by JWT + role checks.</li>
+    <li><strong>Safe payments:</strong> not "paid" until admin verifies the slip → prevents fraud.</li>
+    <li><strong>Real-time where it matters:</strong> chat &amp; tracking via Socket.IO; the rest is REST.</li>
+    <li><strong>Reusable services:</strong> app &amp; admin both use thin services over one HTTP helper.</li>
+  </ul>
+
+  <h2>5. Tell-the-story (recite in 60 seconds)</h2>
+  <div class="box note">
+    <span class="tag">The story</span>
+    "A buyer browses products from our backend, adds to cart, and checks out — the backend computes the delivery
+    fee from distance. The buyer pays online by uploading a bank slip, which the backend stores on Cloudinary,
+    creating a pending order and notifying the seller. The admin opens the web panel, sees the slip, and verifies
+    the payment — marking the order paid and confirmed. The seller confirms and ships with live tracking via
+    Socket.IO, then marks it delivered. Afterwards the buyer can review, download a PDF invoice, or request a
+    return that the admin approves. Every part talks only to the backend, which stores everything in MongoDB."
+  </div>
+
+  <div class="viva">
+    <h3>🎤 Viva Questions</h3>
+    <div class="qa"><div class="q">Q1. Walk me through placing an order.</div><div class="a">Browse → cart → checkout → pay/upload slip → POST /orders → backend stores + notifies seller → admin verifies → seller ships → delivered.</div></div>
+    <div class="qa"><div class="q">Q2. Who marks an online order paid, and why not automatically?</div><div class="a">Only the admin, after checking the slip — to prevent fake payments.</div></div>
+    <div class="qa"><div class="q">Q3. How do the three apps stay consistent?</div><div class="a">They share one backend as the single source of truth.</div></div>
+    <div class="qa"><div class="q">Q4. Which parts are real-time?</div><div class="a">Chat &amp; live tracking (Socket.IO); the rest is REST.</div></div>
+    <div class="qa"><div class="q">Q5. Where is the delivery fee decided?</div><div class="a">On the backend at checkout, from buyer–seller distance.</div></div>
+  </div>
+
+  <div class="daynav">
+    <a href="day-11.html">← Day 11</a>
+    <a href="index.html">All Days</a>
+    <a href="day-13.html">Next: The Big Topics →</a>
+  </div>
+
+</div>
+</main>
+<footer><div class="wrap"><strong>Day 12</strong> · Kamiyab Kisaan Project Course</div></footer>
+</body>
+</html>

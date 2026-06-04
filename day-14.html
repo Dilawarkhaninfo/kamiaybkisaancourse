@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day 14 — Viva Day | Kamiyab Kisaan Course</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">KK</span> Kamiyab Kisaan — Project Course</div>
+    <a href="index.html">← All Days</a>
+  </div>
+</div>
+
+<header class="day-head">
+  <div class="wrap">
+    <span class="badge">Day 14 · Final</span>
+    <h1>Viva Day — Recap, Q&amp;A Bank, Glossary &amp; Demo</h1>
+    <p class="sub">Everything together — rehearse, revise, and demo with confidence.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <h2>1. One-paragraph summary (memorise)</h2>
+  <div class="box tip">
+    <span class="tag">Say this</span>
+    "Kamiyab Kisaan is an online agricultural marketplace with three parts: a <strong>backend</strong>
+    (Node.js + Express + MongoDB) holding all data &amp; rules; a <strong>mobile app</strong> (React Native) serving
+    both <strong>buyers</strong> and <strong>sellers</strong> from one codebase; and a <strong>web admin panel</strong>
+    (Next.js) for the admin. The apps talk to the backend via a <strong>REST API</strong> (and <strong>Socket.IO</strong>
+    for real-time chat &amp; tracking). Buyers order products, sellers fulfil them, and the admin approves products,
+    verifies online payments, and manages returns, disputes and government schemes."
+  </div>
+
+  <h2>2. Tech stack in one line each</h2>
+  <ul>
+    <li><strong>Backend:</strong> Node.js, Express, MongoDB (Mongoose), JWT, Cloudinary, Nodemailer, Socket.IO — on Vercel.</li>
+    <li><strong>Mobile:</strong> React Native, React Navigation, Context API, AsyncStorage, react-native-maps, socket.io-client.</li>
+    <li><strong>Web admin:</strong> Next.js, React, TypeScript, Tailwind, Radix/shadcn, Recharts, Axios, jsPDF.</li>
+  </ul>
+
+  <h2>3. The architecture in 5 lines</h2>
+  <div class="stack">
+    <div class="layer l2"><span class="lt">1 · Clients</span> Mobile app (buyer/seller) + admin website</div>
+    <div class="layer l3"><span class="lt">2 · Connection</span> REST API (HTTP/JSON) + Socket.IO (real-time)</div>
+    <div class="layer l1"><span class="lt">3 · Backend</span> All logic &amp; rules — single source of truth</div>
+    <div class="layer l1"><span class="lt">4 · Storage</span> MongoDB (data) + Cloudinary (images)</div>
+    <div class="layer l2"><span class="lt">5 · Access</span> JWT + roles decide who can do what</div>
+  </div>
+
+  <h2>4. 🎤 Big Viva Question Bank</h2>
+  <div class="viva">
+    <div class="qa"><div class="q">What is your project?</div><div class="a">An agri-marketplace with backend, mobile app, web admin.</div></div>
+    <div class="qa"><div class="q">Node.js vs Express?</div><div class="a">Node runs JS on the server; Express is the routing framework.</div></div>
+    <div class="qa"><div class="q">MongoDB &amp; Mongoose?</div><div class="a">NoSQL document DB; Mongoose defines schemas &amp; queries it.</div></div>
+    <div class="qa"><div class="q">Explain the request flow.</div><div class="a">Route → middleware → controller → model → database → response.</div></div>
+    <div class="qa"><div class="q">How does login work?</div><div class="a">bcrypt checks password → server issues JWT → client sends it each request.</div></div>
+    <div class="qa"><div class="q">What is RBAC?</div><div class="a">Role-based access: buyer/seller/admin guards on routes (403 if wrong).</div></div>
+    <div class="qa"><div class="q">How are images handled?</div><div class="a">Multer → Cloudinary; only the URL is stored in MongoDB.</div></div>
+    <div class="qa"><div class="q">What is Socket.IO for?</div><div class="a">Real-time chat, live tracking, online status.</div></div>
+    <div class="qa"><div class="q">Why React Native?</div><div class="a">One JavaScript codebase for Android &amp; iOS.</div></div>
+    <div class="qa"><div class="q">How is state shared in the app?</div><div class="a">React Context (Cart, Notification, Chat, Translation, Location).</div></div>
+    <div class="qa"><div class="q">How do buyers &amp; sellers differ?</div><div class="a">Role loads BuyerStack vs SellerStack navigation.</div></div>
+    <div class="qa"><div class="q">What is Next.js App Router?</div><div class="a">Folders become pages; <code>(admin)</code> route group shares a layout + auth guard.</div></div>
+    <div class="qa"><div class="q">How is the admin panel admin-only?</div><div class="a">JWT in localStorage; layout checks role === admin, else redirect.</div></div>
+    <div class="qa"><div class="q">How is online payment verified?</div><div class="a">Buyer uploads slip; admin verifies → paid + order confirmed.</div></div>
+    <div class="qa"><div class="q">How are returns controlled?</div><div class="a">Admin sets policy (window, fee); backend enforces; admin decides each.</div></div>
+    <div class="qa"><div class="q">How is delivery fee found?</div><div class="a">Buyer–seller distance (MongoDB geo) at checkout.</div></div>
+    <div class="qa"><div class="q">What would you improve?</div><div class="a">Hide secrets, restrict CORS, add tests, real payment gateway.</div></div>
+  </div>
+
+  <h2>5. Glossary (quick revision)</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>API / REST</td><td>The backend's endpoints / the HTTP style we use</td></tr>
+    <tr><td>JSON</td><td>Text format for sending data</td></tr>
+    <tr><td>JWT</td><td>Signed token proving identity</td></tr>
+    <tr><td>bcrypt</td><td>One-way password hashing</td></tr>
+    <tr><td>RBAC</td><td>Role-based access control</td></tr>
+    <tr><td>Schema</td><td>Shape of a database document</td></tr>
+    <tr><td>Context</td><td>React's shared state across screens</td></tr>
+    <tr><td>Socket.IO</td><td>Real-time two-way connection</td></tr>
+    <tr><td>Cloudinary</td><td>Image hosting service</td></tr>
+    <tr><td>Middleware</td><td>Code that runs before a controller</td></tr>
+  </table>
+
+  <h2>6. How to demo (step by step)</h2>
+  <ol>
+    <li><strong>Architecture first:</strong> "Three parts…" show the Day 1 diagram.</li>
+    <li><strong>Buyer:</strong> browse → cart → checkout → place an online order (upload slip).</li>
+    <li><strong>Admin:</strong> Orders → open order → show slip → <strong>Verify &amp; mark paid</strong>.</li>
+    <li><strong>Seller:</strong> confirm → ship the order.</li>
+    <li><strong>After-sale:</strong> Download Invoice (PDF), request a return, admin approves it.</li>
+    <li><strong>Extras:</strong> real-time chat, scheme broadcast, dashboard charts.</li>
+  </ol>
+  <div class="box note"><span class="tag">Tip</span> Keep the backend running, with a buyer, a seller, and the admin logged in on three windows.</div>
+
+  <h2>7. Confidence checklist ✅</h2>
+  <ul>
+    <li>I can name the 3 parts and their tech.</li>
+    <li>I can draw the architecture diagram.</li>
+    <li>I can explain a request's journey through the backend.</li>
+    <li>I can explain JWT login and roles.</li>
+    <li>I can tell the full order story end-to-end.</li>
+    <li>I can demo buyer → admin → seller live.</li>
+    <li>I can honestly state what I'd improve.</li>
+  </ul>
+
+  <div class="box tip" style="text-align:center;font-size:17px">
+    🎓 <strong>You've completed the 14-day course.</strong> You understand the whole system now — good luck in your viva!
+  </div>
+
+  <div class="daynav">
+    <a href="day-13.html">← Day 13</a>
+    <a href="index.html">All Days</a>
+    <a class="disabled">Finished 🎉</a>
+  </div>
+
+</div>
+</main>
+<footer><div class="wrap"><strong>Day 14</strong> · Kamiyab Kisaan Project Course · The End</div></footer>
+</body>
+</html>

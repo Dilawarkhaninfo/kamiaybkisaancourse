@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day 6 — Backend Part 3 | Kamiyab Kisaan Course</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">KK</span> Kamiyab Kisaan — Project Course</div>
+    <a href="index.html">← All Days</a>
+  </div>
+</div>
+
+<header class="day-head">
+  <div class="wrap">
+    <span class="badge">Day 6</span>
+    <h1>Backend Part 3 — Features, Uploads &amp; Real-time</h1>
+    <p class="sub">The main features in action, plus images and instant messaging.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="learn">
+    <h3>🎯 What you'll learn today</h3>
+    <ul>
+      <li>The <strong>order lifecycle</strong> and <strong>payments</strong> (COD vs online slip).</li>
+      <li><strong>Returns</strong> and <strong>scheme broadcasts</strong>.</li>
+      <li><strong>Notifications</strong>, <strong>file uploads</strong> (Cloudinary) &amp; <strong>real-time</strong> (Socket.IO).</li>
+    </ul>
+  </div>
+
+  <h2>1. The order lifecycle</h2>
+  <div class="flow">
+    <span class="node">pending</span><span class="arrow">→</span>
+    <span class="node">confirmed</span><span class="arrow">→</span>
+    <span class="node">shipped</span><span class="arrow">→</span>
+    <span class="node">delivered</span><span class="arrow"> / </span>
+    <span class="node muted">cancelled</span>
+  </div>
+  <ul>
+    <li>Buyer places the order → starts <code>pending</code>.</li>
+    <li>Seller confirms &amp; ships their items.</li>
+    <li>On delivery, buyer can <strong>return</strong> an item or <strong>review</strong> the product.</li>
+  </ul>
+
+  <h2>2. Payments — COD vs Online slip</h2>
+  <table>
+    <tr><th>Method</th><th>How it works</th></tr>
+    <tr><td><strong>COD</strong></td><td>Stays <code>pending</code> until delivered, then <code>paid</code>.</td></tr>
+    <tr><td><strong>Online</strong></td><td>Buyer uploads a bank <strong>transfer slip</strong>; stays <code>pending</code> until the <strong>admin verifies</strong> it.</td></tr>
+  </table>
+  <div class="box tip"><span class="tag">Important rule</span> An online order is <strong>not</strong> "paid" just because a slip was uploaded — only the admin's verification makes it paid. This prevents fake payments.</div>
+
+  <h2>3. Returns (a full feature)</h2>
+  <ul>
+    <li>Buyer requests a return on a <strong>delivered</strong> item, within the <strong>return window</strong> (e.g. 7 days, set in PlatformSettings).</li>
+    <li>Backend computes the <strong>refund</strong> (price − restocking fee).</li>
+    <li><strong>Admin</strong> approves / rejects / completes; <strong>seller</strong> can view returns on their products.</li>
+    <li>A duplicate-return guard returns <code>409 Conflict</code> if one already exists for the item.</li>
+  </ul>
+
+  <h2>4. Government schemes &amp; broadcasts</h2>
+  <p>Admin creates schemes and can <strong>broadcast</strong> one to <strong>sellers</strong>, <strong>buyers</strong>,
+     or <strong>everyone</strong> (<code>POST /api/schemes/:id/notify</code>) — creating a notification per chosen user.</p>
+
+  <h2>5. Notifications</h2>
+  <p>The Notification model stores in-app alerts (orders, refunds, payments, schemes, chat…). Users fetch them,
+     see the unread count (badge), and mark them read. Offline chat recipients get a notification automatically.</p>
+
+  <h2>6. File uploads — Cloudinary</h2>
+  <div class="flow">
+    <span class="node">App picks image</span><span class="arrow">→</span>
+    <span class="node">Backend (Multer)</span><span class="arrow">→</span>
+    <span class="node alt">Cloudinary</span><span class="arrow">→</span>
+    <span class="node muted">save URL in DB</span>
+  </div>
+  <p>Images aren't stored in the database — only the resulting <strong>URL</strong> is. This keeps the DB small and serves images fast.</p>
+
+  <h2>7. Real-time — Socket.IO</h2>
+  <table>
+    <tr><th>Feature</th><th>What happens</th></tr>
+    <tr><td><strong>Chat</strong></td><td>A message appears instantly (<code>newMessage</code> event)</td></tr>
+    <tr><td><strong>Live tracking</strong></td><td>Courier location updates on the buyer's map</td></tr>
+    <tr><td><strong>Online status</strong></td><td>Shows online / last seen</td></tr>
+  </table>
+  <div class="box note"><span class="tag">Note</span> The socket connection is also secured with the <strong>JWT token</strong>.</div>
+
+  <div class="viva">
+    <h3>🎤 Viva Questions</h3>
+    <div class="qa"><div class="q">Q1. Stages of an order?</div><div class="a">pending → confirmed → shipped → delivered, or cancelled.</div></div>
+    <div class="qa"><div class="q">Q2. How does online payment verification work?</div><div class="a">Buyer uploads a slip; order stays pending until admin verifies it, which marks it paid and confirms the order.</div></div>
+    <div class="qa"><div class="q">Q3. Where are images stored?</div><div class="a">On Cloudinary; only the URL is saved in MongoDB (Multer receives the upload).</div></div>
+    <div class="qa"><div class="q">Q4. What is Socket.IO used for?</div><div class="a">Real-time chat, live order tracking, and online status.</div></div>
+    <div class="qa"><div class="q">Q5. How does the admin send a scheme to many users?</div><div class="a">A broadcast endpoint creates a notification per user of the chosen audience.</div></div>
+  </div>
+
+  <div class="daynav">
+    <a href="day-05.html">← Day 5</a>
+    <a href="index.html">All Days</a>
+    <a href="day-07.html">Next: Mobile App Part 1 →</a>
+  </div>
+
+</div>
+</main>
+<footer><div class="wrap"><strong>Day 6</strong> · Kamiyab Kisaan Project Course</div></footer>
+</body>
+</html>

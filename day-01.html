@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day 1 — The Big Picture | Kamiyab Kisaan Course</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">KK</span> Kamiyab Kisaan — Project Course</div>
+    <a href="index.html">← All Days</a>
+  </div>
+</div>
+
+<header class="day-head">
+  <div class="wrap">
+    <span class="badge">Day 1</span>
+    <h1>The Big Picture — System Architecture</h1>
+    <p class="sub">The most important day: what the project is, its three parts, and how they talk.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="learn">
+    <h3>🎯 What you'll learn today</h3>
+    <ul>
+      <li>What problem the project solves and who uses it.</li>
+      <li>The three parts: <strong>Backend</strong>, <strong>Mobile App</strong>, <strong>Web Admin Panel</strong>.</li>
+      <li>How these parts communicate (client–server, API, internet).</li>
+      <li>The technologies used in each part (just the names for now).</li>
+    </ul>
+  </div>
+
+  <h2>1. What is Kamiyab Kisaan?</h2>
+  <p><strong>Kamiyab Kisaan</strong> ("Successful Farmer") is an online <strong>agricultural marketplace</strong> —
+  like a small Daraz/Amazon but for farm products. Three types of people use it:</p>
+  <table>
+    <tr><th>User (role)</th><th>What they do</th></tr>
+    <tr><td><strong>Buyer</strong></td><td>Browses products, places orders, pays, tracks delivery, can return items</td></tr>
+    <tr><td><strong>Seller</strong> (farmer)</td><td>Lists crops/produce, accepts orders, ships them, sees their sales</td></tr>
+    <tr><td><strong>Admin</strong></td><td>Runs the platform: approves products, verifies payments, handles disputes &amp; returns</td></tr>
+  </table>
+
+  <h2>2. The three parts of the system</h2>
+  <div class="box analogy">
+    <span class="tag">🍽️ Simple analogy — a restaurant</span>
+    The <strong>waiter</strong> who takes your order = the <strong>Mobile App</strong>.
+    The <strong>manager's office</strong> that controls the menu &amp; staff = the <strong>Web Admin Panel</strong>.
+    The <strong>kitchen</strong> that cooks &amp; stores ingredients = the <strong>Backend + Database</strong> (the brain).
+  </div>
+  <table>
+    <tr><th>Part</th><th>Folder</th><th>Built with</th><th>Who uses it</th></tr>
+    <tr><td><strong>Backend</strong></td><td><code>kamiyab-kisaan-backend</code></td><td>Node.js + Express + MongoDB</td><td>Everyone (indirectly)</td></tr>
+    <tr><td><strong>Mobile App</strong></td><td><code>KamiyabKisaan</code></td><td>React Native</td><td>Buyers &amp; Sellers</td></tr>
+    <tr><td><strong>Web Admin Panel</strong></td><td><code>KamiyabKisaan-web</code></td><td>Next.js (React)</td><td>Admin only</td></tr>
+  </table>
+  <div class="box tip">
+    <span class="tag">Key idea</span>
+    The mobile app and admin panel <strong>never touch the database directly</strong>. They always ask the
+    <strong>backend</strong>, and the backend talks to the database. This keeps data safe and the rules in one place.
+  </div>
+
+  <h2>3. How do the parts talk? (Client–Server)</h2>
+  <ul>
+    <li>A <strong>client</strong> is anything that <em>asks</em> (the mobile app, the admin website).</li>
+    <li>A <strong>server</strong> is the program that <em>answers</em> (our backend).</li>
+    <li>They talk over the <strong>internet</strong> using <strong>HTTP requests</strong> (asking) and <strong>responses</strong> (answering).</li>
+    <li>The data is written in <strong>JSON</strong> — a simple text format, like a labelled box.</li>
+  </ul>
+  <p>The set of "doors" the backend opens is the <strong>API</strong> (Application Programming Interface).
+     Example door: <code>GET /api/products</code> = "give me the products".</p>
+  <div class="flow">
+    <span class="node">Mobile App</span><span class="arrow">— asks →</span>
+    <span class="node">Backend</span><span class="arrow">→</span>
+    <span class="node muted">Database</span>
+  </div>
+  <div class="flow">
+    <span class="node muted">Database</span><span class="arrow">→</span>
+    <span class="node">Backend</span><span class="arrow">— answers (JSON) →</span>
+    <span class="node">Mobile App</span>
+  </div>
+  <div class="box note">
+    <span class="tag">Also</span>
+    There is a <strong>real-time</strong> channel called <strong>Socket.IO</strong> for things that update instantly,
+    like <strong>chat</strong> and <strong>live order tracking</strong> (covered on Day 6 &amp; 9).
+  </div>
+
+  <h2>4. The whole system in one picture</h2>
+  <div class="stack">
+    <div class="layer l2"><span class="lt">Clients (front-end)</span> 📱 Mobile App (React Native — Buyers &amp; Sellers) &nbsp; + &nbsp; 💻 Web Admin Panel (Next.js — Admin)</div>
+    <div class="layer l3"><span class="lt">Connection</span> REST API over HTTP/JSON &nbsp; + &nbsp; Socket.IO (real-time)</div>
+    <div class="layer l1"><span class="lt">Backend (the brain)</span> Node.js + Express — all rules &amp; logic live here</div>
+    <div class="layer l1"><span class="lt">Database</span> MongoDB — stores users, products, orders, returns…</div>
+  </div>
+  <p style="color:var(--muted);font-size:14px">Helper services the backend uses: <strong>Cloudinary</strong> (image storage),
+     <strong>Nodemailer</strong> (OTP emails), <strong>Google/Facebook</strong> login, <strong>OpenWeather</strong> (weather data).</p>
+
+  <h2>5. Technologies at a glance</h2>
+  <table>
+    <tr><th>Area</th><th>Technology</th><th>In simple words</th></tr>
+    <tr><td>Backend</td><td><strong>Node.js + Express</strong></td><td>Write a web server in JavaScript</td></tr>
+    <tr><td>Database</td><td><strong>MongoDB + Mongoose</strong></td><td>Stores data as flexible "documents"</td></tr>
+    <tr><td>Mobile</td><td><strong>React Native</strong></td><td>One codebase → Android &amp; iOS</td></tr>
+    <tr><td>Web admin</td><td><strong>Next.js (React)</strong></td><td>Modern website framework</td></tr>
+    <tr><td>Login security</td><td><strong>JWT + bcrypt</strong></td><td>Safe login tokens &amp; scrambled passwords</td></tr>
+    <tr><td>Real-time</td><td><strong>Socket.IO</strong></td><td>Instant chat &amp; live tracking</td></tr>
+    <tr><td>Images</td><td><strong>Cloudinary</strong></td><td>Stores product/payment images online</td></tr>
+    <tr><td>Email</td><td><strong>Nodemailer</strong></td><td>Sends OTP / verification emails</td></tr>
+    <tr><td>Hosting</td><td><strong>Vercel + MongoDB Atlas</strong></td><td>Where it runs on the internet</td></tr>
+  </table>
+
+  <h2>Key terms</h2>
+  <dl class="terms">
+    <dt>Client</dt><dd>The program that asks (mobile app, admin website).</dd>
+    <dt>Server</dt><dd>The program that answers (our backend).</dd>
+    <dt>API</dt><dd>The set of "doors"/endpoints the backend offers.</dd>
+    <dt>HTTP</dt><dd>The language of asking &amp; answering on the web.</dd>
+    <dt>JSON</dt><dd>The simple text format used to send data.</dd>
+    <dt>Database</dt><dd>Where all data is stored permanently.</dd>
+  </dl>
+
+  <div class="viva">
+    <h3>🎤 Viva Questions (practise out loud)</h3>
+    <div class="qa"><div class="q">Q1. What is your project about?</div><div class="a">An online agricultural marketplace, Kamiyab Kisaan, where farmers sell produce, buyers order it, and an admin manages the platform. It has three parts: backend, mobile app, web admin panel.</div></div>
+    <div class="qa"><div class="q">Q2. What are the three parts and what is each built with?</div><div class="a">Backend (Node.js + Express + MongoDB), Mobile app (React Native, for buyers &amp; sellers), Web admin panel (Next.js, for admin).</div></div>
+    <div class="qa"><div class="q">Q3. How do the app and admin panel get data?</div><div class="a">They send HTTP requests to the backend's REST API and receive JSON. They never touch the database directly — only the backend does.</div></div>
+    <div class="qa"><div class="q">Q4. Why keep the database away from the clients?</div><div class="a">Security and consistency — all rules &amp; validation live in one place (the backend), so no client can corrupt the data.</div></div>
+    <div class="qa"><div class="q">Q5. What is used for instant features like chat?</div><div class="a">Socket.IO, a real-time connection, alongside the normal REST API.</div></div>
+  </div>
+
+  <div class="daynav">
+    <a class="disabled">← Previous</a>
+    <a href="index.html">All Days</a>
+    <a href="day-02.html">Next: How the Web Works →</a>
+  </div>
+
+</div>
+</main>
+
+<footer><div class="wrap"><strong>Day 1</strong> · Kamiyab Kisaan Project Course</div></footer>
+</body>
+</html>

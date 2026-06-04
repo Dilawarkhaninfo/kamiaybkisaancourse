@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day 7 — Mobile App Part 1 | Kamiyab Kisaan Course</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">KK</span> Kamiyab Kisaan — Project Course</div>
+    <a href="index.html">← All Days</a>
+  </div>
+</div>
+
+<header class="day-head">
+  <div class="wrap">
+    <span class="badge">Day 7</span>
+    <h1>Mobile App Part 1 — React Native &amp; Navigation</h1>
+    <p class="sub">How screens are built and how buyers vs sellers see different things.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="learn">
+    <h3>🎯 What you'll learn today</h3>
+    <ul>
+      <li>What <strong>React Native</strong> is and why we chose it.</li>
+      <li><strong>Components</strong>, <strong>screens</strong>, and <strong>props/state</strong>.</li>
+      <li>How <strong>navigation</strong> works (stacks &amp; tabs).</li>
+      <li>How the app shows a different experience for buyers vs sellers.</li>
+    </ul>
+  </div>
+
+  <h2>1. What is React Native?</h2>
+  <p><strong>React Native</strong> builds a real Android &amp; iOS app using JavaScript/React — one codebase for both.
+     Our app is <strong>one app, two experiences</strong>: buyers &amp; sellers share code, separated by <strong>role</strong>.</p>
+  <div class="box analogy"><span class="tag">🏢 Analogy</span> One building with two entrances — buyers and sellers enter different doors, but it's the same building.</div>
+
+  <h2>2. Building blocks: components &amp; screens</h2>
+  <ul>
+    <li>A <strong>component</strong> = a reusable UI piece (button, card, header).</li>
+    <li>A <strong>screen</strong> = a full page made of components.</li>
+    <li><strong>props</strong> = inputs passed in; <strong>state</strong> = data that can change &amp; re-draw the screen.</li>
+  </ul>
+  <pre><code>function ProductCard({ name, price }) {     // props
+  return (
+    &lt;View&gt;
+      &lt;Text&gt;{name}&lt;/Text&gt;
+      &lt;Text&gt;PKR {price}&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+}</code></pre>
+
+  <h2>3. Navigation — moving between screens</h2>
+  <ul>
+    <li><strong>Stack navigator</strong> — screens stacked like cards (Product → Cart → Checkout), with a back button.</li>
+    <li><strong>Bottom-tab navigator</strong> — the bar at the bottom (Home, Products, Orders…).</li>
+  </ul>
+  <div class="flow">
+    <span class="node muted">Not logged in</span><span class="arrow">→</span>
+    <span class="node">Auth screens (Splash → Login → OTP)</span>
+  </div>
+  <div class="flow">
+    <span class="node">Logged in</span><span class="arrow">→ role? →</span>
+    <span class="node">SellerStack</span><span class="arrow">or</span>
+    <span class="node">BuyerStack</span>
+  </div>
+
+  <h2>4. Buyer vs Seller navigation</h2>
+  <table>
+    <tr><th></th><th>Buyer</th><th>Seller</th></tr>
+    <tr><td><strong>Tabs</strong></td><td>Home · Products · Categories · Chat · Orders · Profile</td><td>Dashboard · Products · Categories · Orders · Chat · Profile</td></tr>
+    <tr><td><strong>Pushed screens</strong></td><td>ProductDetail, Cart, Checkout, OrderTracking, MyReturns, GovtSchemes</td><td>AddProduct, SellerOrderDetail, Analytics, Returns, Weather, GovtSchemes</td></tr>
+  </table>
+  <p style="color:var(--muted);font-size:14px">Files: <code>navigation/AppNavigator.tsx</code>, <code>buyer/BuyerStack.tsx</code>, <code>seller/SellerStack.tsx</code>.</p>
+
+  <h2>5. How the app starts</h2>
+  <div class="flow">
+    <span class="node">App.tsx</span><span class="arrow">→</span>
+    <span class="node">AppNavigator</span><span class="arrow">token? →</span>
+    <span class="node">Buyer/Seller Stack</span><span class="arrow">no →</span>
+    <span class="node muted">Auth screens</span>
+  </div>
+
+  <div class="viva">
+    <h3>🎤 Viva Questions</h3>
+    <div class="qa"><div class="q">Q1. What is React Native and why use it?</div><div class="a">A framework to build Android &amp; iOS apps from one JS/React codebase.</div></div>
+    <div class="qa"><div class="q">Q2. Component vs screen?</div><div class="a">A component is a small reusable UI piece; a screen is a full page made of components.</div></div>
+    <div class="qa"><div class="q">Q3. Props vs state?</div><div class="a">Props are inputs passed in; state is changeable data that re-renders the UI.</div></div>
+    <div class="qa"><div class="q">Q4. How do buyers &amp; sellers get different screens?</div><div class="a">The saved role loads BuyerStack or SellerStack, each with its own tabs/screens.</div></div>
+    <div class="qa"><div class="q">Q5. Login vs dashboard — what decides?</div><div class="a">Whether a JWT token exists in AsyncStorage on the phone.</div></div>
+  </div>
+
+  <div class="daynav">
+    <a href="day-06.html">← Day 6</a>
+    <a href="index.html">All Days</a>
+    <a href="day-08.html">Next: Mobile App Part 2 →</a>
+  </div>
+
+</div>
+</main>
+<footer><div class="wrap"><strong>Day 7</strong> · Kamiyab Kisaan Project Course</div></footer>
+</body>
+</html>

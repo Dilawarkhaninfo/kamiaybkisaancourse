@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day 9 — Mobile App Part 3 | Kamiyab Kisaan Course</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo">KK</span> Kamiyab Kisaan — Project Course</div>
+    <a href="index.html">← All Days</a>
+  </div>
+</div>
+
+<header class="day-head">
+  <div class="wrap">
+    <span class="badge">Day 9</span>
+    <h1>Mobile App Part 3 — Seller Side &amp; Extra Features</h1>
+    <p class="sub">The seller's experience plus maps, languages, charts and real-time.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="learn">
+    <h3>🎯 What you'll learn today</h3>
+    <ul>
+      <li>The <strong>seller journey</strong> (list → receive → ship → earn).</li>
+      <li>Seller features: <strong>Analytics, Returns, Schemes, Weather</strong>.</li>
+      <li><strong>Maps</strong>, <strong>languages/RTL</strong>, and <strong>real-time chat</strong>.</li>
+    </ul>
+  </div>
+
+  <h2>1. The seller journey 🧑‍🌾</h2>
+  <div class="flow">
+    <span class="node">Dashboard</span><span class="arrow">→</span>
+    <span class="node">Add Product</span><span class="arrow">→ admin approves →</span>
+    <span class="node">Receive Order</span><span class="arrow">→</span>
+    <span class="node">Confirm → Ship → Deliver</span>
+  </div>
+  <p>The seller Dashboard shows live stats (active orders, products, pending, low stock, views) and quick actions.</p>
+
+  <h2>2. Managing products &amp; orders</h2>
+  <ul>
+    <li><strong>Add Product</strong> — pick images, set price/stock/category. Starts <strong>pending</strong> until the admin approves it.</li>
+    <li><strong>Orders</strong> — the seller sees orders with their items and updates each item (confirm → ship → deliver).</li>
+  </ul>
+
+  <h2>3. Seller-only features</h2>
+  <table>
+    <tr><th>Feature</th><th>What it does</th></tr>
+    <tr><td><strong>Analytics</strong></td><td>Sales/performance charts (react-native-chart-kit)</td></tr>
+    <tr><td><strong>Returns</strong></td><td>Returns buyers raised on their products, with reasons &amp; refund</td></tr>
+    <tr><td><strong>Govt Schemes</strong></td><td>Browse subsidies/loans for farmers</td></tr>
+    <tr><td><strong>Weather</strong></td><td>Weather + crop advisories (OpenWeather)</td></tr>
+  </table>
+  <div class="box tip"><span class="tag">Nice touch</span> A red <strong>badge</strong> (Orders tab, dashboard, header menu, profile) shows pending returns so the seller never misses one.</div>
+
+  <h2>4. Maps</h2>
+  <p>Using <strong>react-native-maps</strong> for <strong>live order tracking</strong> (courier moves on the map via
+     Socket.IO) and a <strong>location picker</strong> (delivery area / nearby products).</p>
+
+  <h2>5. Languages (i18n) and RTL</h2>
+  <p>Supports English, Urdu, Punjabi. Text comes from the backend (TranslationContext). For Urdu, the layout flips
+     to <strong>Right-to-Left</strong> automatically via <code>I18nManager</code> — friendly for local farmers.</p>
+
+  <h2>6. Real-time chat</h2>
+  <ul>
+    <li>Messages appear instantly (<code>newMessage</code>).</li>
+    <li>Typing indicators &amp; online status.</li>
+    <li>If offline, a notification is saved for later.</li>
+  </ul>
+
+  <div class="viva">
+    <h3>🎤 Viva Questions</h3>
+    <div class="qa"><div class="q">Q1. Describe the seller journey.</div><div class="a">Add product (waits for approval) → receive orders → confirm → ship (optional tracking) → delivered → see earnings/returns.</div></div>
+    <div class="qa"><div class="q">Q2. Can a product appear immediately?</div><div class="a">No — it's pending until the admin approves it.</div></div>
+    <div class="qa"><div class="q">Q3. Seller-only features?</div><div class="a">Analytics, returns, schemes, weather, route/voice tools.</div></div>
+    <div class="qa"><div class="q">Q4. How are languages handled?</div><div class="a">Backend translation strings via TranslationContext; Urdu uses RTL.</div></div>
+    <div class="qa"><div class="q">Q5. How does live tracking work?</div><div class="a">Location updates over Socket.IO drawn on react-native-maps.</div></div>
+  </div>
+
+  <div class="daynav">
+    <a href="day-08.html">← Day 8</a>
+    <a href="index.html">All Days</a>
+    <a href="day-10.html">Next: Web Admin Part 1 →</a>
+  </div>
+
+</div>
+</main>
+<footer><div class="wrap"><strong>Day 9</strong> · Kamiyab Kisaan Project Course</div></footer>
+</body>
+</html>
